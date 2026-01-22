@@ -23,7 +23,7 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY package*.json ./
-RUN pnpm install --only=production
+RUN pnpm install --prod
 
 COPY --from=builder /app/dist ./dist
 
