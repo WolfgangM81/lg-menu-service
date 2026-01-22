@@ -3,21 +3,27 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
+# Install pnpm
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
 COPY package*.json ./
-RUN npm ci
+RUN pnpm install
 
 COPY tsconfig.json ./
 COPY src ./src
 
-RUN npm run build
+RUN pnpm run build
 
 # Production stage
 FROM node:20-alpine
 
 WORKDIR /app
 
+# Install pnpm
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
 COPY package*.json ./
-RUN npm ci --only=production
+RUN pnpm install --only=production
 
 COPY --from=builder /app/dist ./dist
 
