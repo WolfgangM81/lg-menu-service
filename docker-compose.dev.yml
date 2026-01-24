@@ -1,0 +1,25 @@
+version: '3.8'
+
+# Development override for package hot-reload
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  menu-service:
+    volumes:
+      # Mount source code for live reload
+      - ./src:/app/src
+
+      # Mount shared packages from builder containers (read-only)
+      - lg-packages-dist:/workspace/packages:ro
+
+    environment:
+      # Extend NODE_PATH to include shared packages
+      NODE_PATH: /workspace/packages:/app/node_modules
+      NODE_ENV: development
+
+    # Use tsx watch for development
+    command: npm run dev
+
+volumes:
+  lg-packages-dist:
+    external: true  # Created by docker-compose.dev-sync.yml
