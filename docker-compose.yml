@@ -4,8 +4,8 @@ services:
   menu-service:
     container_name: lg-backend-menu
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: lg-menu-service/Dockerfile
     restart: unless-stopped
     environment:
       NODE_ENV: ${NODE_ENV:-production}
@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.menu-service.entrypoints=web"
       - "traefik.http.services.menu-service.loadbalancer.server.port=3005"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3005/health"]
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3005/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3
