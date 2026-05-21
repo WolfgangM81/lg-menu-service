@@ -4,8 +4,8 @@ services:
   menu-service:
     container_name: lg-backend-menu
     build:
-      context: ..
-      dockerfile: lg-menu-service/Dockerfile
+      context: ../..
+      dockerfile: services/lg-menu-service/Dockerfile
     restart: unless-stopped
     environment:
       NODE_ENV: ${NODE_ENV:-production}
