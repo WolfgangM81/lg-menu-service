@@ -1,0 +1,9 @@
+# GitHub Packages Registry Configuration
+@wolfgangm81:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN_HERE
+
+# Fallback to npmjs for other packages
+registry=https://registry.npmjs.org/
+
+# Always authenticate for @wolfgangm81 scope
+always-auth=true
