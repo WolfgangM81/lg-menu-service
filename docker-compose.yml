@@ -28,6 +28,11 @@ services:
       - "traefik.http.routers.menu-service.rule=PathPrefix(`/api/menu`)"
       - "traefik.http.routers.menu-service.entrypoints=web"
       - "traefik.http.services.menu-service.loadbalancer.server.port=3005"
+      - "homepage.group=lg — Services & UI"
+      - "homepage.name=Menu Service"
+      - "homepage.icon=mdi-menu"
+      - "homepage.href=http://api.lg.local:8480/api/menu"
+      - "homepage.description=Hierarchical Menu Mgmt — port 3005"
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:3005/health', (res) => process.exit(res.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
       interval: 30s
